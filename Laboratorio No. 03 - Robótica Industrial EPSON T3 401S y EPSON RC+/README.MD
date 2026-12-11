@@ -32,10 +32,12 @@
         - [Usos Específicos de RoboDK](#usos-específicos-de-robodk)
         - [Usos Específicos de ABB RobotStudio](#usos-específicos-de-abb-robotstudio)
       - [Significado Personal](#significado-personal)
-    - [Diseño técnico del gripper neumático por vacío y configuración de E/S digitales.](#diseño-técnico-del-gripper-neumático-por-vacío-y-configuración-de-es-digitales)
     - [Programar una trayectoria en EPSON RC+ 7.0 que permita manipular dos huevos ubicados inicialmente en los extremos de una cubeta de 30 huevos (6x5), moviéndolos alternadamente siguiendo el patrón de movimiento del caballo en el ajedrez hasta cubrir todas las posiciones.](#programar-una-trayectoria-en-epson-rc-70-que-permita-manipular-dos-huevos-ubicados-inicialmente-en-los-extremos-de-una-cubeta-de-30-huevos-6x5-moviéndolos-alternadamente-siguiendo-el-patrón-de-movimiento-del-caballo-en-el-ajedrez-hasta-cubrir-todas-las-posiciones)
+      - [Rutina principal](#rutina-principal)
+      - [Subrutina MoverHuevo](#subrutina-moverhuevo)
     - [Integrantes del equipo](#integrantes-del-equipo)
   - [Resultado](#resultado)
+    - [Animación de rutina](#animación-de-rutina)
     - [Video](#video)
 
 ## Descripción de problema y solución
@@ -109,7 +111,7 @@ A diferencia de los manipuladores con *encoders* incrementales que requieren una
   - **Articulación 4 (`J4` - Rotación de muñeca U):** 0° (0 pulsos; rango operativo total de ±360° o ±71 760 pls), con la ranura de referencia alineada hacia la punta del brazo n.º 2.
 - **Posición de Home de Usuario (`Home` / `HomeSet`):** Es una posición segura de estacionamiento o reposo (*park/idle position*) definida por el programador mediante el comando `HomeSet` o desde `[Tools] -> [Robot Manager] -> [Home Config]`. Al ejecutar la instrucción `Home`, el robot desplaza sus articulaciones según la secuencia de seguridad establecida en `Hordr` (*Home Order*), elevando primero el eje vertical `J3` para evitar colisiones con obstáculos en la mesa antes de posicionar `J1`, `J2` y `J4`.
 
-<!-- TODO: Subir foto de la posición Home del manipulador EPSON T3-401S -->
+![Home](../assets/lab03/home.png)
 
 ---
 
@@ -146,7 +148,7 @@ Dado que el manipulador **EPSON T3-401S** cuenta con controlador integrado y se 
      - **`-U` / `+U`:** Rotación (*Roll*) de la herramienta alrededor del eje vertical Z. *(Nota: En manipuladores EPSON de 6 ejes se habilitan adicionalmente los botones `V` para rotación en Y [Pitch] y `W` para rotación en X [Yaw]).*
 3. Al accionar cualquiera de estas teclas en pantalla, el controlador calcula la cinemática inversa en tiempo real para desplazar el TCP de forma rectilínea a lo largo del eje cartesiano seleccionado.
 
-<!-- TODO: Subir captura de pantalla de Robot Manager (Jog & Teach) en EPSON RC+ 7.0 -->
+![Captura Mover y Enseñar](../assets/lab03/jog_teach.png)
 
 ---
 
@@ -296,31 +298,60 @@ Desde la perspectiva de un ingeniero mecatrónico especialista en robótica, est
 
 ---
 
-### Diseño técnico del gripper neumático por vacío y configuración de E/S digitales.
-
-<!-- TODO: Incluir diagrama esquemático neumático, lista de componentes (ventosa, electroválvula, eyector/generador de vacío, racores y tubería neumática de 4 mm / 6 mm) y tabla de asignación de pines del conector D-Sub de 15 pines (Salidas digitales 12–15 y Entradas digitales 18–23 a 24 V) del brazo n.° 2 del EPSON T3-401S -->
-
----
-
 ### Programar una trayectoria en EPSON RC+ 7.0 que permita manipular dos huevos ubicados inicialmente en los extremos de una cubeta de 30 huevos (6x5), moviéndolos alternadamente siguiendo el patrón de movimiento del caballo en el ajedrez hasta cubrir todas las posiciones.
 
 - **Planteamiento geométrico y algorítmico:** La cubeta de 6 × 5 define una matriz discreta de 30 posiciones cartesianas (Xᵢⱼ, Yᵢⱼ, Z_pick/place) con índices de fila i ∈ {0, 1, 2, 3, 4, 5} y columna j ∈ {0, 1, 2, 3, 4}. Dos huevos parten desde esquinas opuestas de la cubeta y se desplazan de forma alternada ejecutando saltos válidos del caballo de ajedrez (Δi, Δj) ∈ {(±2, ±1), (±1, ±2)} mediante trayectorias tipo puente (`Jump` con plano de seguridad `LimZ` configurado por encima de la altura de la cubeta y los huevos) sincronizadas con la activación y liberación del gripper neumático por vacío.
 
-<!-- TODO: Adjuntar enlace al código fuente desarrollado en SPEL+ (.prg / .pts) en el repositorio -->
-<!-- TODO: Incluir diagrama de flujo de la rutina de movimiento alternado con patrón de caballo -->
-<!-- TODO: Incluir plano de planta con la ubicación de la cubeta de 30 huevos y posiciones iniciales -->
+[Codigo de rutina programado](./Main_Junior.prg)
+
+#### Rutina principal
+
+```mermaid
+flowchart TD
+    A(["Inicio: main"]) --> B["Motor On<br/>Power High<br/>Tool 1"]
+    B --> C["Accel 100, 100<br/>Speed 100"]
+    C --> D[["InitTour<br/>carga Tour(0..29)<br/>circuito del caballo"]]
+    D --> E["Pallet 1, Origin, PointX, PointY, 6, 5"]
+    E --> F["Off DO_09"]
+    F --> G["Home"]
+    G --> H["k = 1"]
+    H --> I{"k ≤ 29 ?"}
+    I -- Sí --> J[["MoverHuevo (huevo A)<br/>desde: Tour((k-1) Mod 30)<br/>hasta: Tour(k Mod 30)"]]
+    J --> K[["MoverHuevo (huevo B)<br/>desde: Tour((k+14) Mod 30)<br/>hasta: Tour((k+15) Mod 30)"]]
+    K --> L["k = k + 1"]
+    L --> I
+    I -- No --> M["Home"]
+    M --> N(["Fin"])
+```
+
+#### Subrutina MoverHuevo
+
+```mermaid
+flowchart TD
+    A(["Inicio: MoverHuevo<br/>(desde, hasta)"]) --> B["Jump Pallet(1, desde)<br/>ir a la celda de origen"]
+    B --> C["On DO_09<br/>activar vacío (agarrar huevo)"]
+    C --> D["Wait 0.5 s"]
+    D --> E["Jump Pallet(1, hasta)<br/>trasladar a la celda destino"]
+    E --> F["Off DO_09<br/>desactivar vacío (soltar huevo)"]
+    F --> G["Wait 0.5 s"]
+    G --> H(["Retorno a main"])
+```
 
 ### Integrantes del equipo
 
-<!-- TODO: Incluir los nombres completos de los 2 integrantes del equipo -->
+- Alejandro Jiménez Zabala
+- Juan David Molina
 
 ---
 
 ## Resultado
 
-<!-- TODO: Subir imagen de la trayectoria simulada en EPSON RC+ 7.0 y evidencia fotográfica de la ejecución física -->
-![trayectoria_caballo](../assets/lab03/trayectoria.png)
+### Animación de rutina
 
-### Video
+![rutina](../assets/lab03/animacion_cubeta_huevos.gif)
 
-<!-- TODO: Incluir enlace al video de simulación en EPSON RC+ 7.0, ejecución física en el EPSON T3-401S y prueba del gripper neumático levantando un huevo (recordar iniciar con la introducción oficial del laboratorio LabSIR: Intro LabSIR) -->
+### [Video](https://drive.google.com/drive/folders/1HzqU3A4912Fw2H3J6bXafuGszf0ylIwT)
+
+```
+https://drive.google.com/drive/folders/1HzqU3A4912Fw2H3J6bXafuGszf0ylIwT
+```
