@@ -350,8 +350,8 @@ flowchart TD
 
 ![rutina](../assets/lab03/animacion_cubeta_huevos.gif)
 
-### [Video](https://drive.google.com/drive/folders/1HzqU3A4912Fw2H3J6bXafuGszf0ylIwT)
+### [Video](https://youtu.be/dJWLiiDg_Q8)
 
 ```
-https://drive.google.com/drive/folders/1HzqU3A4912Fw2H3J6bXafuGszf0ylIwT
+https://youtu.be/dJWLiiDg_Q8
 ```
