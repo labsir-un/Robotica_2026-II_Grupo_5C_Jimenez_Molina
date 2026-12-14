@@ -1,0 +1,96 @@
+# =====================================================================
+# Configuración del Laboratorio 5 - PhantomX Pincher X100 (ROS 2 Lyrical)
+# Todos los ángulos de este archivo están en GRADOS y en la convención DH
+# del paquete pincher_lab5 (q = 0 -> brazo recto vertical).
+# =====================================================================
+
+robot:
+  # Longitudes medidas en la Actividad 3 (metros)
+  geometry:
+    L0: 0.130   # base del manipulador -> eje del hombro
+    L1: 0.105   # hombro -> codo
+    L2: 0.105   # codo -> muñeca
+    L3: 0.090   # muñeca -> TCP
+
+  joint_names: [waist, shoulder, elbow, wrist, gripper]
+
+  # Relación entre la convención DH del laboratorio y la del nodo
+  # pincher_controller:
+  #   comando:  q_controlador = signo * (q_DH_deseado + offset_cero)
+  #   medición: q_DH_medido   = signo * q_controlador_leido
+  # VERIFICAR con: ros2 run pincher_lab5 act01_verificar_sentidos
+  # Valor inicial tomado de la tabla de la Actividad 2 (base positiva = horario
+  # visto desde arriba; hombro/codo/muñeca positivos = hacia afuera del área de
+  # trabajo). Si una articulación se mueve al revés que en RViz, cambie su signo.
+  lab_signs: [1.0, -1.0, -1.0, -1.0, 1.0]
+
+  # Corrección de cero (Actividad 5). Se suma al comando antes de enviarlo.
+  zero_offsets_deg: [0.58, 0.70, 0.14, 0.61, 0.71]
+
+  # Límites seguros (Actividad 6). El programa RECHAZA comandos fuera de ellos.
+  # Valores iniciales conservadores: reemplazar por los medidos en la Actividad 6.
+  safe_limits_deg:
+    lower: [ -139.9,   -10.8,   -31.1,   -80.3,   -49.8]
+    upper: [  139.3,    31.1,   110.2,    79.7,    49.5]
+
+  # Límites absolutos usados solo por la Actividad 6 al buscar los topes.
+  hard_limits_deg:
+    lower: [-150.0, -150.0, -150.0, -150.0, -60.0]
+    upper: [ 150.0,  150.0,  150.0,  150.0,  60.0]
+
+  # Posición de referencia (HOME) y posición segura de inicio/fin
+  home_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+  # Altura mínima (m, marco base) permitida para codo, muñeca y TCP
+  min_height_m: 0.02
+
+motion:
+  rate_hz: 25.0           # frecuencia de envío de consignas
+  v_max_deg_s: 40.0       # velocidad articular máxima de las trayectorias
+  servo_speed: 120        # Moving Speed AX-12A (1..1023, ~0.666 deg/s por unidad). NUNCA 0
+  settle_s: 1.0           # espera tras cada movimiento antes de medir
+
+# ---------------------------------------------------------------------
+# Datos de las actividades
+# ---------------------------------------------------------------------
+activity7_configs:        # [q1, q2, q3, q4, pinza]
+  - [0.0, 0.0, 0.0, 0.0, 0.0]
+  - [25.0, 25.0, 20.0, -20.0, 0.0]
+  - [-35.0, 35.0, -30.0, 30.0, 0.0]
+  - [85.0, -20.0, 55.0, 25.0, 0.0]
+  - [80.0, -35.0, 55.0, -45.0, 0.0]
+
+activity9:
+  q_start: [-60.0, -10.0, 40.0, 30.0, 0.0]
+  q_end:   [ 60.0,  30.0, -30.0, -40.0, 0.0]
+  duration_s: 4.0
+
+activity10:
+  joint: 0                # 0 = base, 1 = hombro, 2 = codo, 3 = muñeca
+  q0_deg: 0.0
+  amplitudes_deg: [10.0, 25.0]
+  frequencies_hz: [0.2, 0.5]
+  cycles: 3
+
+activity12_targets:       # [x_mm, y_mm, z_mm, phi_deg]  (phi = -90 pinza hacia abajo)
+  - [247.0,    0.0, 221.0,   0.0]
+  - [177.0,  148.0, 229.0,   0.0]
+  - [186.0, -186.0, 210.0,   0.0]
+  - [  0.0,  213.0, 233.0,   0.0]
+  - [160.0,    0.0,  60.0, -90.0]
+  - [200.0,    0.0, 150.0,   0.0]   # alcanzable, pero sus soluciones violan límites
+  - [400.0,    0.0, 100.0,   0.0]   # fuera del espacio de trabajo
+
+activity14:
+  figure: square          # square | triangle | circle | initials
+  initials: JM
+  center_mm: [165.0, 0.0]
+  size_mm: 40.0           # lado (cuadrado/triángulo) o diámetro (círculo) o alto (iniciales)
+  z_draw_mm: 140.0         # altura del plano de dibujo (punta del marcador)
+  z_lift_mm: 30.0         # elevación entre trazos
+  phi_deg: -60.0          # marcador apuntando hacia abajo
+  speed_mm_s: 15.0
+  step_mm: 3.0
+  circle_points: 36
+
+results_dir: ~/lab5_resultados

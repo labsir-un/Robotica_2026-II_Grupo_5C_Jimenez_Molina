@@ -1,0 +1,41 @@
+# =====================================================================
+# Coreografía - Actividad 15 (PLANTILLA)
+# t = segundo de la canción en el que el robot debe ESTAR en q.
+# q = [base, hombro, codo, muñeca, pinza] en grados (convención DH, q=0 recto).
+# Ajuste cada t a un momento identificable de la canción elegida (golpes,
+# entrada de la voz, coro, cambios de instrumento). Use p. ej. Audacity para
+# marcar los tiempos y escriba en "nota" qué momento de la canción es.
+# Validar siempre con:  ros2 run pincher_lab5 act15_coreografia --dry-run
+# Ajustada a los límites seguros medidos en la Actividad 6
+# (hombro en [-10.8, 31.1]°): todos los keyframes quedan a >= 3° de un límite.
+# =====================================================================
+titulo: Plantilla - reemplazar por la canción elegida
+duracion_minima_s: 45
+v_max_choreo_deg_s: 120
+
+keyframes:
+  - {t: 0.0,  q: [0, 0, 0, 0, 0],          nota: inicio HOME}
+  - {t: 3.0,  q: [0, 15, 20, 20, 0],       nota: intro - reverencia}
+  - {t: 5.0,  q: [0, 0, 0, 0, 0],          nota: intro - se incorpora}
+  - {t: 7.0,  q: [45, 10, 30, 20, 10],     nota: primer golpe - mira a la izquierda}
+  - {t: 9.0,  q: [-45, 10, 30, 20, -10],   nota: segundo golpe - mira a la derecha}
+  - {t: 11.0, q: [45, 10, 30, 20, 10],     nota: golpe}
+  - {t: 13.0, q: [-45, 10, 30, 20, -10],   nota: golpe}
+  - {t: 15.5, q: [0, -7, -25, -30, 0],     nota: entrada de la voz - se estira hacia atrás}
+  - {t: 18.0, q: [0, 27, 40, 30, 12],      nota: frase 1 - se inclina adelante y cierra pinza}
+  - {t: 20.0, q: [0, 27, 40, 30, -12],     nota: abre pinza}
+  - {t: 22.0, q: [60, 20, 60, -30, 0],     nota: frase 2 - giro amplio}
+  - {t: 24.5, q: [-60, 20, 60, -30, 0],    nota: frase 2 - giro contrario}
+  - {t: 27.0, q: [0, -7, 70, 40, 0],       nota: preparación del coro}
+  - {t: 29.0, q: [0, -7, 70, -40, 0],      nota: coro - muñeca}
+  - {t: 30.5, q: [0, -7, 70, 40, 0],       nota: coro - muñeca}
+  - {t: 32.0, q: [0, -7, 70, -40, 0],      nota: coro - muñeca}
+  - {t: 34.0, q: [90, 0, 0, 0, 10],        nota: coro - brazo recto girando}
+  - {t: 37.0, q: [-90, 0, 0, 0, -10],      nota: coro - giro completo}
+  - {t: 39.0, q: [0, 27, 45, 30, 0],       nota: puente - saludo}
+  - {t: 41.0, q: [0, 20, 10, 0, 12],       nota: puente - pinza}
+  - {t: 43.0, q: [0, 20, 10, 0, -12],      nota: puente - pinza}
+  - {t: 45.5, q: [30, -7, 45, 50, 0],      nota: final - pose 1}
+  - {t: 48.0, q: [-30, -7, 45, 50, 0],     nota: final - pose 2}
+  - {t: 50.5, q: [0, 10, 20, 30, 0],       nota: acorde final - reverencia}
+  - {t: 53.0, q: [0, 0, 0, 0, 0],          nota: fin HOME}

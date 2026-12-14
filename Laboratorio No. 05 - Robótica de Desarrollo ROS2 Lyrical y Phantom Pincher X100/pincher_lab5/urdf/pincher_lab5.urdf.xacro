@@ -1,0 +1,200 @@
+<?xml version="1.0"?>
+<!--
+  PhantomX Pincher (brackets Bioloid + AX-12A) construido directamente desde la
+  tabla DH estándar del paquete pincher_lab5:
+
+    i | theta      | d  | a  | alpha
+    1 | q1         | L0 | 0  | -pi/2
+    2 | q2 - pi/2  | 0  | L1 | 0
+    3 | q3         | 0  | L2 | 0
+    4 | q4         | 0  | L3 | 0
+    TCP = frame4 * Ry(pi/2)
+
+  Con q = 0 el brazo queda RECTO y VERTICAL, igual que el robot real con todos
+  los AX-12A en 512. Así RViz y la cinemática directa coinciden por construcción.
+  Cada joint revoluto gira q_i sobre z_(i-1); el joint fijo siguiente aplica
+  Rz(offset) Tz(d) Tx(a) Rx(alpha).
+-->
+<robot name="pincher_lab5" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="L0" default="0.130"/>
+  <xacro:arg name="L1" default="0.105"/>
+  <xacro:arg name="L2" default="0.105"/>
+  <xacro:arg name="L3" default="0.090"/>
+  <xacro:property name="L0" value="$(arg L0)"/>
+  <xacro:property name="L1" value="$(arg L1)"/>
+  <xacro:property name="L2" value="$(arg L2)"/>
+  <xacro:property name="L3" value="$(arg L3)"/>
+  <xacro:property name="lim" value="${150*pi/180}"/>
+  <xacro:property name="finger_len" value="0.040"/>
+
+  <material name="link_black"><color rgba="0.12 0.12 0.12 1.0"/></material>
+  <material name="servo_red"><color rgba="0.70 0.10 0.10 1.0"/></material>
+  <material name="finger_gray"><color rgba="0.55 0.55 0.55 1.0"/></material>
+  <material name="base_blue"><color rgba="0.10 0.25 0.60 1.0"/></material>
+
+  <!-- Cilindro que representa un servo con su eje sobre z del marco -->
+  <xacro:macro name="servo_visual">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.017" length="0.040"/></geometry>
+      <material name="servo_red"/>
+    </visual>
+  </xacro:macro>
+
+  <!-- ===================== Base (marco {0}) ===================== -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.020" rpy="0 0 0"/>
+      <geometry><box size="0.060 0.060 0.040"/></geometry>
+      <material name="base_blue"/>
+    </visual>
+  </link>
+
+  <joint name="waist" type="revolute">
+    <parent link="base_link"/>
+    <child link="waist_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${-lim}" upper="${lim}" effort="1.5" velocity="2.0"/>
+  </joint>
+
+  <link name="waist_link">
+    <visual>
+      <origin xyz="0 0 ${L0/2 + 0.02}" rpy="0 0 0"/>
+      <geometry><box size="0.040 0.032 ${L0 - 0.04}"/></geometry>
+      <material name="link_black"/>
+    </visual>
+  </link>
+
+  <joint name="dh1_fixed" type="fixed">
+    <parent link="waist_link"/>
+    <child link="frame1"/>
+    <origin xyz="0 0 ${L0}" rpy="${-pi/2} 0 0"/>
+  </joint>
+
+  <link name="frame1"><xacro:servo_visual/></link>
+
+  <!-- ===================== Hombro ===================== -->
+  <joint name="shoulder" type="revolute">
+    <parent link="frame1"/>
+    <child link="shoulder_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${-lim}" upper="${lim}" effort="1.5" velocity="2.0"/>
+  </joint>
+
+  <link name="shoulder_link">
+    <visual>
+      <origin xyz="0 ${-L1/2} 0" rpy="0 0 0"/>
+      <geometry><box size="0.030 ${L1 - 0.03} 0.036"/></geometry>
+      <material name="link_black"/>
+    </visual>
+  </link>
+
+  <joint name="dh2_fixed" type="fixed">
+    <parent link="shoulder_link"/>
+    <child link="frame2"/>
+    <origin xyz="0 ${-L1} 0" rpy="0 0 ${-pi/2}"/>
+  </joint>
+
+  <link name="frame2"><xacro:servo_visual/></link>
+
+  <!-- ===================== Codo ===================== -->
+  <joint name="elbow" type="revolute">
+    <parent link="frame2"/>
+    <child link="elbow_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${-lim}" upper="${lim}" effort="1.5" velocity="2.0"/>
+  </joint>
+
+  <link name="elbow_link">
+    <visual>
+      <origin xyz="${L2/2} 0 0" rpy="0 0 0"/>
+      <geometry><box size="${L2 - 0.03} 0.030 0.036"/></geometry>
+      <material name="link_black"/>
+    </visual>
+  </link>
+
+  <joint name="dh3_fixed" type="fixed">
+    <parent link="elbow_link"/>
+    <child link="frame3"/>
+    <origin xyz="${L2} 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="frame3"><xacro:servo_visual/></link>
+
+  <!-- ===================== Muñeca y pinza ===================== -->
+  <joint name="wrist" type="revolute">
+    <parent link="frame3"/>
+    <child link="wrist_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${-lim}" upper="${lim}" effort="1.5" velocity="2.0"/>
+  </joint>
+
+  <link name="wrist_link">
+    <visual>
+      <origin xyz="${(L3 - finger_len)/2 + 0.01} 0 0" rpy="0 0 0"/>
+      <geometry><box size="${L3 - finger_len - 0.01} 0.040 0.045"/></geometry>
+      <material name="link_black"/>
+    </visual>
+  </link>
+
+  <joint name="dh4_fixed" type="fixed">
+    <parent link="wrist_link"/>
+    <child link="frame4"/>
+    <origin xyz="${L3} 0 0" rpy="0 0 0"/>
+  </joint>
+  <link name="frame4"/>
+
+  <joint name="tcp_fixed" type="fixed">
+    <parent link="frame4"/>
+    <child link="tcp"/>
+    <origin xyz="0 0 0" rpy="0 ${pi/2} 0"/>
+  </joint>
+  <link name="tcp"/>
+
+  <!-- Articulación de la pinza (solo visual). Positivo = cerrar.
+       Semiapertura de cada dedo = 0.009 - 0.012 * q_pinza [m] (aproximada). -->
+  <joint name="gripper" type="revolute">
+    <parent link="wrist_link"/>
+    <child link="gripper_link"/>
+    <origin xyz="${L3 - finger_len} 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="${-pi/2}" upper="${pi/2}" effort="1.0" velocity="2.0"/>
+  </joint>
+  <link name="gripper_link"/>
+
+  <joint name="finger_left" type="prismatic">
+    <parent link="wrist_link"/>
+    <child link="finger_left_link"/>
+    <origin xyz="${L3 - finger_len/2} 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.01" upper="0.03" effort="1.0" velocity="0.1"/>
+    <mimic joint="gripper" multiplier="-0.012" offset="0.009"/>
+  </joint>
+  <link name="finger_left_link">
+    <visual>
+      <origin xyz="0 0 0.0025" rpy="0 0 0"/>
+      <geometry><box size="${finger_len} 0.022 0.005"/></geometry>
+      <material name="finger_gray"/>
+    </visual>
+  </link>
+
+  <joint name="finger_right" type="prismatic">
+    <parent link="wrist_link"/>
+    <child link="finger_right_link"/>
+    <origin xyz="${L3 - finger_len/2} 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-0.01" upper="0.03" effort="1.0" velocity="0.1"/>
+    <mimic joint="gripper" multiplier="-0.012" offset="0.009"/>
+  </joint>
+  <link name="finger_right_link">
+    <visual>
+      <origin xyz="0 0 -0.0025" rpy="0 0 0"/>
+      <geometry><box size="${finger_len} 0.022 0.005"/></geometry>
+      <material name="finger_gray"/>
+    </visual>
+  </link>
+</robot>
