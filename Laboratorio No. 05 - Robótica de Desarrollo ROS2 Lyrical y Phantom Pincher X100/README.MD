@@ -260,6 +260,10 @@ poses:
 | --------------------------------------- | -------------------------------------- |
 | ![](../assets/lab05/act14_cuadrado.png) | ![](../assets/lab05/act14_circulo.png) |
 
-## Reto final: Coreografía robótica
+## Reto final: Coreografía robótica - Pedro
 
-![](../assets/lab05/act15_coreografia_ejecutada.png)
+![Lectura de coreografia](../assets/lab05/act15_coreografia_ejecutada.png)
+
+## [Videos](https://drive.google.com/drive/folders/1BIRKO9a4SxQkePaOnOH9a3vrY0Z35Gwv?usp=drive_link)
+
+[Enlace a carpeta de videos sin editar](https://drive.google.com/drive/folders/1BIRKO9a4SxQkePaOnOH9a3vrY0Z35Gwv?usp=drive_link)
