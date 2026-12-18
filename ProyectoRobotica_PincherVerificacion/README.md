@@ -1,5 +1,11 @@
 # PhantomX Pincher con visión (ROS 2)
 
+> Integrantes:
+> - Carlos Guzman
+> - Alejandro Jiménez
+> - Juan Ruiz
+> - Juan Molina
+
 Sistema de clasificación de piezas de PVC con un brazo PhantomX Pincher (5 servos Dynamixel AX-12A) y una cámara cenital. Un modelo YOLO evalúa cada pieza que está sobre un disco blanco y el brazo la lleva a la caneca que corresponde a su estado:
 
 | Estado | Condición | Caneca |
