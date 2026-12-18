@@ -1,0 +1,3247 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>CeldaPVC</class>
+  <widget class="QWidget" name="CeldaPVC">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1280</width>
+        <height>800</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>960</width>
+        <height>620</height>
+      </size>
+    </property>
+    <property name="windowTitle">
+      <string>LabSIR  |  Inspección de PVC</string>
+    </property>
+    <property name="styleSheet">
+      <string>
+QWidget#CeldaPVC {background:#d6d6d6;}
+QLabel, QPushButton {font: 17px "Arial"; color:#141414; background: transparent; border:none;}
+QLabel[rol="tag"], QLabel[rol="fuerte"], QLabel[rol="cabecera"] {font-size:16px; font-weight:bold;}
+QLabel[rol="dato"], QLabel[rol="valor"], QLabel[rol="modo"] {font-size:17px; color:#14297b;font-weight:bold;}
+QLabel[rol="pie"], QLabel[rol="nota"] {font-size:15px;}
+QLabel[rol="azul"] {font-size:19px; color:#14297b; font-weight:bold;}
+QLabel[rol="titulo"], QLabel[rol="grande"] {font-size:21px; font-weight:bold;}
+QLabel[rol="grande"] {color:#14297b;}
+QFrame[rol="panel"], QFrame[rol="banda"] {background:#d6d6d6; border:1px solid #323232;}
+QFrame[rol="linea"] {background:#818181;}
+QFrame#cabecera {border-bottom:2px solid #151515;}
+QLabel[rol="figura"] {background:#e3e3e3; border:1px solid #555;}
+QPushButton {font-size:16px; font-weight:bold;background:#d6d6d6;border:1px solid #444; border-top:2px solid #fafafa; border-left:2px solid #fafafa; padding:3px 8px;}
+QPushButton:hover {background:#e7e7e7;}
+QPushButton:checked, QPushButton:pressed {background:#bcbcbc; color:#121c59; border:1px solid white; border-top:2px solid #303030; border-left:2px solid #303030;}
+QPushButton:focus {text-decoration:underline;}
+QPushButton:disabled {color:#686868; border:1px solid #969696; background:#d0d0d0;}
+QFrame#franja[alarma="si"] {border:2px solid #181818; background:#e0dfd4;}
+QLabel#simbolo {font-size:17px; font-weight:bold;}
+QLabel[alarma="si"] {color:#161616; font-weight:bold;}
+QLabel#simbolo {min-width:25px;}
+QLabel#simbolo[alarma="si"] {background:#ffec55; border:1px solid #191919;}
+QProgressBar {background:#ebebeb; border:1px solid #111;}
+QProgressBar::chunk {background:#acd3ee;}
+QProgressBar[alarma="si"]::chunk {background:#ffeb35;}</string>
+    </property>
+    <layout class="QVBoxLayout" name="layoutZona" stretch="0,0,1,0,0">
+      <property name="topMargin">
+        <number>12</number>
+      </property>
+      <property name="bottomMargin">
+        <number>12</number>
+      </property>
+      <property name="leftMargin">
+        <number>12</number>
+      </property>
+      <property name="rightMargin">
+        <number>12</number>
+      </property>
+      <property name="spacing">
+        <number>8</number>
+      </property>
+      <item>
+        <widget class="QFrame" name="cabecera">
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>38</height>
+            </size>
+          </property>
+          <layout class="QHBoxLayout" name="layoutcabecera" stretch="1,0,0,0">
+            <property name="topMargin">
+              <number>4</number>
+            </property>
+            <property name="bottomMargin">
+              <number>4</number>
+            </property>
+            <property name="leftMargin">
+              <number>4</number>
+            </property>
+            <property name="rightMargin">
+              <number>4</number>
+            </property>
+            <property name="spacing">
+              <number>35</number>
+            </property>
+            <item>
+              <widget class="QLabel" name="nombre">
+                <property name="rol" stdset="0">
+                  <string>titulo</string>
+                </property>
+                <property name="text">
+                  <string>LabSIR    /    INSPECCIÓN DE PVC</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="modo">
+                <property name="rol" stdset="0">
+                  <string>modo</string>
+                </property>
+                <property name="text">
+                  <string>PINCHER   /   Supervisión</string>
+                </property>
+                <property name="alignment">
+                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="ciclo">
+                <property name="rol" stdset="0">
+                  <string>tag</string>
+                </property>
+                <property name="text">
+                  <string>INSPECCIÓN  —</string>
+                </property>
+                <property name="alignment">
+                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="hora">
+                <property name="rol" stdset="0">
+                  <string>tag</string>
+                </property>
+                <property name="text">
+                  <string>--:--:--</string>
+                </property>
+                <property name="alignment">
+                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <widget class="QFrame" name="estadoCiclo">
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>32</height>
+            </size>
+          </property>
+          <layout class="QHBoxLayout" name="layoutestadoCiclo" stretch="0,1,0,0,0">
+            <property name="topMargin">
+              <number>4</number>
+            </property>
+            <property name="bottomMargin">
+              <number>4</number>
+            </property>
+            <property name="leftMargin">
+              <number>4</number>
+            </property>
+            <property name="rightMargin">
+              <number>4</number>
+            </property>
+            <property name="spacing">
+              <number>20</number>
+            </property>
+            <item>
+              <widget class="QLabel" name="lblEstado">
+                <property name="rol" stdset="0">
+                  <string>tag</string>
+                </property>
+                <property name="text">
+                  <string>ESTADO</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="fase">
+                <property name="rol" stdset="0">
+                  <string>azul</string>
+                </property>
+                <property name="text">
+                  <string>Esperando datos de visión</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="tipoSecuencia">
+                <property name="rol" stdset="0">
+                  <string>nota</string>
+                </property>
+                <property name="text">
+                  <string>Cajas en lugar de la banda ABB</string>
+                </property>
+                <property name="alignment">
+                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QPushButton" name="iniciarAuto">
+                <property name="enabled"><bool>false</bool></property>
+                <property name="minimumSize"><size><width>0</width><height>34</height></size></property>
+                <property name="text">
+                  <string>Iniciar automático</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QPushButton" name="detenerAuto">
+                <property name="enabled"><bool>false</bool></property>
+                <property name="minimumSize"><size><width>0</width><height>34</height></size></property>
+                <property name="text">
+                  <string>Detener rutina</string>
+                </property>
+                <property name="toolTip">
+                  <string>Finaliza la rutina iniciada aquí. El movimiento en curso puede continuar. No es una parada de emergencia.</string>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <widget class="QStackedWidget" name="paginas">
+          <property name="currentIndex">
+            <number>0</number>
+          </property>
+          <widget class="QWidget" name="vistaResumen">
+            <widget class="QLabel" name="trayecto">
+              <property name="pixmap">
+                <pixmap>flujo.svg</pixmap>
+              </property>
+              <property name="scaledContents">
+                <bool>true</bool>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>0</x>
+                  <y>0</y>
+                  <width>690</width>
+                  <height>540</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="camaraEsquema">
+              <property name="pixmap">
+                <pixmap>camara.svg</pixmap>
+              </property>
+              <property name="scaledContents">
+                <bool>true</bool>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>187</x>
+                  <y>29</y>
+                  <width>116</width>
+                  <height>82</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="robotEsquema">
+              <property name="pixmap">
+                <pixmap>pincher.svg</pixmap>
+              </property>
+              <property name="scaledContents">
+                <bool>true</bool>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>340</x>
+                  <y>184</y>
+                  <width>282</width>
+                  <height>211</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="piezaGrafica">
+              <property name="scaledContents">
+                <bool>true</bool>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>173</x>
+                  <y>139</y>
+                  <width>144</width>
+                  <height>144</height>
+                </rect>
+              </property>
+              <property name="pixmap">
+                <pixmap>disco.svg</pixmap>
+              </property>
+            </widget>
+            <widget class="QLabel" name="entrada">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>ENTRADA</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>8</x>
+                  <y>45</y>
+                  <width>94</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="idCamara">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>CAM-01</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>173</x>
+                  <y>1</y>
+                  <width>144</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="estadoCamara">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>SIN DATOS</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>325</x>
+                  <y>26</y>
+                  <width>228</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="medidaLecturas">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>325</x>
+                  <y>52</y>
+                  <width>80</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="lblLecturas">
+              <property name="text">
+                <string>lecturas</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>401</x>
+                  <y>52</y>
+                  <width>118</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="disco">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>DISCO 01</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>3</x>
+                  <y>249</y>
+                  <width>166</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="estadoDisco">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>Desconocida</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>3</x>
+                  <y>275</y>
+                  <width>166</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="camporeceta">
+              <property name="text">
+                <string>Receta</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>357</x>
+                  <y>85</y>
+                  <width>103</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="receta">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>463</x>
+                  <y>85</y>
+                  <width>191</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="campotubos">
+              <property name="text">
+                <string>Tubos</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>357</x>
+                  <y>109</y>
+                  <width>103</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="tubos">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>463</x>
+                  <y>109</y>
+                  <width>191</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="campodano">
+              <property name="text">
+                <string>Daño</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>357</x>
+                  <y>133</y>
+                  <width>103</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="dano">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>463</x>
+                  <y>133</y>
+                  <width>191</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="camporesultado">
+              <property name="text">
+                <string>Resultado</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>357</x>
+                  <y>157</y>
+                  <width>103</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="resultado">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>463</x>
+                  <y>157</y>
+                  <width>191</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="pieza">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>518</x>
+                  <y>85</y>
+                  <width>155</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="tituloDeposito">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>Última entrega</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>27</x>
+                  <y>379</y>
+                  <width>181</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="deposito">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>27</x>
+                  <y>406</y>
+                  <width>129</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="tagRobot">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>PINCHER X100</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>441</x>
+                  <y>400</y>
+                  <width>200</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="estadoBrazo">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>430</x>
+                  <y>424</y>
+                  <width>223</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="tagCajas">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>CAJAS</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>514</x>
+                  <y>468</y>
+                  <width>111</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="ultimaCaja">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>Sin reporte</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>467</x>
+                  <y>506</y>
+                  <width>205</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="rotuloFin">
+              <property name="text">
+                <string>Ciclo de la rutina</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>24</x>
+                  <y>469</y>
+                  <width>224</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="fin">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>207</x>
+                  <y>469</y>
+                  <width>145</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="rotuloResultado">
+              <property name="text">
+                <string>Resultado</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>24</x>
+                  <y>497</y>
+                  <width>212</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="resultadoDeposito">
+              <property name="rol" stdset="0">
+                <string>dato</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>207</x>
+                  <y>497</y>
+                  <width>145</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QFrame" name="marcoVariables">
+              <property name="rol" stdset="0">
+                <string>panel</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>701</x>
+                  <y>6</y>
+                  <width>536</width>
+                  <height>347</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="titVariables">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>INDICADORES DE VISIÓN</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>718</x>
+                  <y>16</y>
+                  <width>345</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="referencias">
+              <property name="rol" stdset="0">
+                <string>pie</string>
+              </property>
+              <property name="text">
+                <string />
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1038</x>
+                  <y>16</y>
+                  <width>177</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QFrame" name="divIndicadores">
+              <property name="rol" stdset="0">
+                <string>linea</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>702</x>
+                  <y>47</y>
+                  <width>534</width>
+                  <height>1</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="escala0">
+              <property name="pixmap">
+                <pixmap>escala0.svg</pixmap>
+              </property>
+              <property name="scaledContents">
+                <bool>true</bool>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>707</x>
+                  <y>49</y>
+                  <width>98</width>
+                  <height>248</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="caption0">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>Aprobadas</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>705</x>
+                  <y>297</y>
+                  <width>105</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="unidad0">
+              <property name="rol" stdset="0">
+                <string>nota</string>
+              </property>
+              <property name="text">
+                <string>%</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>705</x>
+                  <y>320</y>
+                  <width>105</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="escala1">
+              <property name="pixmap">
+                <pixmap>escala1.svg</pixmap>
+              </property>
+              <property name="scaledContents">
+                <bool>true</bool>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>812</x>
+                  <y>49</y>
+                  <width>98</width>
+                  <height>248</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="caption1">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>Reproceso</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>810</x>
+                  <y>297</y>
+                  <width>105</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="unidad1">
+              <property name="rol" stdset="0">
+                <string>nota</string>
+              </property>
+              <property name="text">
+                <string>%</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>810</x>
+                  <y>320</y>
+                  <width>105</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="escala2">
+              <property name="pixmap">
+                <pixmap>escala2.svg</pixmap>
+              </property>
+              <property name="scaledContents">
+                <bool>true</bool>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>917</x>
+                  <y>49</y>
+                  <width>98</width>
+                  <height>248</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="caption2">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>Rechazadas</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>915</x>
+                  <y>297</y>
+                  <width>105</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="unidad2">
+              <property name="rol" stdset="0">
+                <string>nota</string>
+              </property>
+              <property name="text">
+                <string>%</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>915</x>
+                  <y>320</y>
+                  <width>105</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="escala3">
+              <property name="pixmap">
+                <pixmap>escala3.svg</pixmap>
+              </property>
+              <property name="scaledContents">
+                <bool>true</bool>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1022</x>
+                  <y>49</y>
+                  <width>98</width>
+                  <height>248</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="caption3">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>Edad visión</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1020</x>
+                  <y>297</y>
+                  <width>105</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="unidad3">
+              <property name="rol" stdset="0">
+                <string>nota</string>
+              </property>
+              <property name="text">
+                <string>s</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1020</x>
+                  <y>320</y>
+                  <width>105</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="escala4">
+              <property name="pixmap">
+                <pixmap>escala4.svg</pixmap>
+              </property>
+              <property name="scaledContents">
+                <bool>true</bool>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1127</x>
+                  <y>49</y>
+                  <width>98</width>
+                  <height>248</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="caption4">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>Lecturas</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1125</x>
+                  <y>297</y>
+                  <width>105</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="unidad4">
+              <property name="rol" stdset="0">
+                <string>nota</string>
+              </property>
+              <property name="text">
+                <string>de 3</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1125</x>
+                  <y>320</y>
+                  <width>105</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QFrame" name="separaCalidad">
+              <property name="rol" stdset="0">
+                <string>linea</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1018</x>
+                  <y>55</y>
+                  <width>1</width>
+                  <height>288</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QFrame" name="marcoContador">
+              <property name="rol" stdset="0">
+                <string>panel</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>701</x>
+                  <y>370</y>
+                  <width>536</width>
+                  <height>163</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="tituloProduccion">
+              <property name="rol" stdset="0">
+                <string>tag</string>
+              </property>
+              <property name="text">
+                <string>DEPÓSITOS DE LA RUTINA E HISTORIAL DE VISIÓN</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>717</x>
+                  <y>377</y>
+                  <width>509</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QFrame" name="separaContador">
+              <property name="rol" stdset="0">
+                <string>linea</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>701</x>
+                  <y>407</y>
+                  <width>536</width>
+                  <height>1</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QFrame" name="separaCantidad">
+              <property name="rol" stdset="0">
+                <string>linea</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>971</x>
+                  <y>408</y>
+                  <width>1</width>
+                  <height>124</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="lblcuenta0">
+              <property name="text">
+                <string>Caja verde</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>718</x>
+                  <y>417</y>
+                  <width>167</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="cuenta0">
+              <property name="rol" stdset="0">
+                <string>azul</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>884</x>
+                  <y>417</y>
+                  <width>68</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="lblcuenta1">
+              <property name="text">
+                <string>Caja amarilla</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>718</x>
+                  <y>456</y>
+                  <width>167</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="cuenta1">
+              <property name="rol" stdset="0">
+                <string>azul</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>884</x>
+                  <y>456</y>
+                  <width>68</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="lblcuenta2">
+              <property name="text">
+                <string>Caja roja</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>718</x>
+                  <y>495</y>
+                  <width>167</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="cuenta2">
+              <property name="rol" stdset="0">
+                <string>azul</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>884</x>
+                  <y>495</y>
+                  <width>68</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="lbltotal">
+              <property name="text">
+                <string>Total en cajas</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>986</x>
+                  <y>417</y>
+                  <width>167</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="total">
+              <property name="rol" stdset="0">
+                <string>azul</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1152</x>
+                  <y>417</y>
+                  <width>68</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="lblHistorialVision">
+              <property name="text">
+                <string>Inspeccionadas</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>986</x>
+                  <y>456</y>
+                  <width>167</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="historialVision">
+              <property name="rol" stdset="0">
+                <string>azul</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1152</x>
+                  <y>456</y>
+                  <width>68</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="lblHoraDeposito">
+              <property name="text">
+                <string>Hora del reporte</string>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>984</x>
+                  <y>495</y>
+                  <width>142</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+            <widget class="QLabel" name="horaDeposito">
+              <property name="rol" stdset="0">
+                <string>azul</string>
+              </property>
+              <property name="text">
+                <string>—</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="geometry">
+                <rect>
+                  <x>1126</x>
+                  <y>495</y>
+                  <width>95</width>
+                  <height>24</height>
+                </rect>
+              </property>
+            </widget>
+          </widget>
+          <widget class="QWidget" name="vistaTransferencia">
+            <layout class="QHBoxLayout" name="layoutvistaTransferencia" stretch="1,1">
+              <property name="spacing">
+                <number>18</number>
+              </property>
+              <property name="leftMargin">
+                <number>0</number>
+              </property>
+              <property name="topMargin">
+                <number>0</number>
+              </property>
+              <property name="rightMargin">
+                <number>0</number>
+              </property>
+              <property name="bottomMargin">
+                <number>0</number>
+              </property>
+              <item>
+                <widget class="QFrame" name="Entrega">
+                  <property name="rol" stdset="0">
+                    <string>panel</string>
+                  </property>
+                  <layout class="QVBoxLayout" name="layoutEntrega" stretch="0,0,1">
+                    <property name="spacing">
+                      <number>10</number>
+                    </property>
+                    <property name="leftMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>15</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>16</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="tituloEntrega">
+                        <property name="rol" stdset="0">
+                          <string>cabecera</string>
+                        </property>
+                        <property name="text">
+                          <string>ÚLTIMO DEPÓSITO REPORTADO</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="lineaEntrega">
+                        <property name="rol" stdset="0">
+                          <string>linea</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <layout class="QVBoxLayout" name="layoutEventos">
+                        <property name="spacing">
+                          <number>0</number>
+                        </property>
+                        <property name="leftMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                          <number>0</number>
+                        </property>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutregistro">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblregistro">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Ciclo de rutina</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="registro">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineapincher">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutpincher">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblpincher">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Receta y pieza</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="pincher">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineaabb">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutabb">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblabb">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Clasificación</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="estadoDeposito">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineaultimo">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutultimo">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblultimo">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Destino</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="ultimo">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineaorigen">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutorigen">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblorigen">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Reporte recibido</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="origen">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                      </layout>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+              <item>
+                <widget class="QFrame" name="EntregaCaja">
+                  <property name="rol" stdset="0">
+                    <string>panel</string>
+                  </property>
+                  <layout class="QVBoxLayout" name="layoutEntregaCaja" stretch="0,0,1">
+                    <property name="spacing">
+                      <number>10</number>
+                    </property>
+                    <property name="leftMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>15</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>16</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="tituloEntregaCaja">
+                        <property name="rol" stdset="0">
+                          <string>cabecera</string>
+                        </property>
+                        <property name="text">
+                          <string>CAJAS  /  ÚLTIMO ACUMULADO DE LA RUTINA</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="lineaEntregaCaja">
+                        <property name="rol" stdset="0">
+                          <string>linea</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <layout class="QVBoxLayout" name="layoutEventosCaja">
+                        <property name="spacing">
+                          <number>0</number>
+                        </property>
+                        <property name="leftMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                          <number>0</number>
+                        </property>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutregistroCaja">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblregistroCaja">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Verde · Aprobadas</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="cajaVerde">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineapincherCaja">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutpincherCaja">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblpincherCaja">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Amarilla · Reproceso</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="cajaAmarilla">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineaabbCaja">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutabbCaja">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblabbCaja">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Roja · Rechazadas</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="cajaRoja">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineaultimoCaja">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutultimoCaja">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblultimoCaja">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Total reportado</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="totalCajas">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineaorigenCaja">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutorigenCaja">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblorigenCaja">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Banda del ABB</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="origenCaja">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>Representada por cajas</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                      </layout>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+          <widget class="QWidget" name="vistaVision">
+            <layout class="QHBoxLayout" name="layoutvistaVision" stretch="1,1">
+              <property name="spacing">
+                <number>18</number>
+              </property>
+              <property name="leftMargin">
+                <number>0</number>
+              </property>
+              <property name="topMargin">
+                <number>0</number>
+              </property>
+              <property name="rightMargin">
+                <number>0</number>
+              </property>
+              <property name="bottomMargin">
+                <number>0</number>
+              </property>
+              <item>
+                <widget class="QFrame" name="Camara">
+                  <property name="rol" stdset="0">
+                    <string>panel</string>
+                  </property>
+                  <layout class="QVBoxLayout" name="layoutCamara" stretch="0,0,1">
+                    <property name="spacing">
+                      <number>10</number>
+                    </property>
+                    <property name="leftMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>15</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>16</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="tituloCamara">
+                        <property name="rol" stdset="0">
+                          <string>cabecera</string>
+                        </property>
+                        <property name="text">
+                          <string>CÁMARA  /  IMAGEN ANOTADA</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="lineaCamara">
+                        <property name="rol" stdset="0">
+                          <string>linea</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <layout class="QVBoxLayout" name="layoutcaptura" stretch="1,0">
+                        <property name="spacing">
+                          <number>7</number>
+                        </property>
+                        <property name="leftMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                          <number>0</number>
+                        </property>
+                        <item>
+                          <widget class="QLabel" name="captura">
+                            <property name="rol" stdset="0">
+                              <string>figura</string>
+                            </property>
+                            <property name="text">
+                              <string>Imagen no disponible</string>
+                            </property>
+                            <property name="alignment">
+                              <set>Qt::AlignCenter</set>
+                            </property>
+                            <property name="sizePolicy">
+                              <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+                                <horstretch>0</horstretch>
+                                <verstretch>0</verstretch>
+                              </sizepolicy>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>120</width>
+                                <height>96</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="piecaptura">
+                            <property name="rol" stdset="0">
+                              <string>pie</string>
+                            </property>
+                            <property name="text">
+                              <string>Canal de vídeo de la Raspberry</string>
+                            </property>
+                            <property name="alignment">
+                              <set>Qt::AlignCenter</set>
+                            </property>
+                            <property name="wordWrap">
+                              <bool>true</bool>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+              <item>
+                <widget class="QFrame" name="Evaluador">
+                  <property name="rol" stdset="0">
+                    <string>panel</string>
+                  </property>
+                  <layout class="QVBoxLayout" name="layoutEvaluador" stretch="0,0,1">
+                    <property name="spacing">
+                      <number>10</number>
+                    </property>
+                    <property name="leftMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>15</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>16</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="tituloEvaluador">
+                        <property name="rol" stdset="0">
+                          <string>cabecera</string>
+                        </property>
+                        <property name="text">
+                          <string>EVALUADOR DE RECETAS</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="lineaEvaluador">
+                        <property name="rol" stdset="0">
+                          <string>linea</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <layout class="QVBoxLayout" name="layoutVision">
+                        <property name="spacing">
+                          <number>0</number>
+                        </property>
+                        <property name="leftMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                          <number>0</number>
+                        </property>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutpresencia">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblpresencia">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Zona de inspección</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="presencia">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="linealecturas">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutlecturas">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lbllecturas">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Lecturas coincidentes</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="lecturas">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineaverPieza">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutverPieza">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblverPieza">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Pieza registrada</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="verPieza">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineaclasificacion">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutclasificacion">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblclasificacion">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Clasificación</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="clasificacion">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineaedad">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutedad">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lbledad">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Edad del mensaje</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="edad">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>—</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                      </layout>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+          <widget class="QWidget" name="vistaDiagnostico">
+            <layout class="QHBoxLayout" name="layoutvistaDiagnostico" stretch="1,1">
+              <property name="spacing">
+                <number>18</number>
+              </property>
+              <property name="leftMargin">
+                <number>0</number>
+              </property>
+              <property name="topMargin">
+                <number>0</number>
+              </property>
+              <property name="rightMargin">
+                <number>0</number>
+              </property>
+              <property name="bottomMargin">
+                <number>0</number>
+              </property>
+              <item>
+                <widget class="QFrame" name="Origen">
+                  <property name="rol" stdset="0">
+                    <string>panel</string>
+                  </property>
+                  <layout class="QVBoxLayout" name="layoutOrigen" stretch="0,0,1">
+                    <property name="spacing">
+                      <number>10</number>
+                    </property>
+                    <property name="leftMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>15</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>16</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="tituloOrigen">
+                        <property name="rol" stdset="0">
+                          <string>cabecera</string>
+                        </property>
+                        <property name="text">
+                          <string>ORIGEN Y VIGENCIA DE DATOS</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="lineaOrigen">
+                        <property name="rol" stdset="0">
+                          <string>linea</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <layout class="QVBoxLayout" name="layoutDiagnostico">
+                        <property name="spacing">
+                          <number>0</number>
+                        </property>
+                        <property name="leftMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                          <number>0</number>
+                        </property>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutfuente">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblfuente">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Origen</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="fuente">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>Raspberry Pi</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineaenlace">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutenlace">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblenlace">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Enlace con la Pi</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="enlace">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>Sin conexión</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineatopico">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layouttopico">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lbltopico">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>/estado_piezas</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="topico">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>Sin datos</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineasenal">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layoutsenal">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblsenal">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Reporte de depósito</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="senal">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>Sin datos</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QFrame" name="lineahistorial">
+                            <property name="rol" stdset="0">
+                              <string>linea</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>0</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>16777215</width>
+                                <height>1</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="layouthistorial">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblhistorial">
+                                <property name="rol" stdset="0">
+                                  <string>sub</string>
+                                </property>
+                                <property name="text">
+                                  <string>Registro</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="historial">
+                                <property name="rol" stdset="0">
+                                  <string>valor</string>
+                                </property>
+                                <property name="text">
+                                  <string>No disponible</string>
+                                </property>
+                                <property name="alignment">
+                                  <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                      </layout>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+              <item>
+                <widget class="QFrame" name="Operador">
+                  <property name="rol" stdset="0">
+                    <string>panel</string>
+                  </property>
+                  <layout class="QVBoxLayout" name="layoutOperador" stretch="0,0,1">
+                    <property name="spacing">
+                      <number>10</number>
+                    </property>
+                    <property name="leftMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>15</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>24</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>16</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="tituloOperador">
+                        <property name="rol" stdset="0">
+                          <string>cabecera</string>
+                        </property>
+                        <property name="text">
+                          <string>ATENCIÓN DEL OPERADOR</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>30</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="lineaOperador">
+                        <property name="rol" stdset="0">
+                          <string>linea</string>
+                        </property>
+                        <property name="minimumSize">
+                          <size>
+                            <width>0</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                        <property name="maximumSize">
+                          <size>
+                            <width>16777215</width>
+                            <height>1</height>
+                          </size>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <layout class="QVBoxLayout" name="layoutAyuda" stretch="1,2">
+                        <property name="spacing">
+                          <number>10</number>
+                        </property>
+                        <property name="leftMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                          <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                          <number>0</number>
+                        </property>
+                        <item>
+                          <widget class="QLabel" name="condicion">
+                            <property name="rol" stdset="0">
+                              <string>titulo</string>
+                            </property>
+                            <property name="text">
+                              <string>Esperando conexión</string>
+                            </property>
+                            <property name="wordWrap">
+                              <bool>true</bool>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="instruccion">
+                            <property name="text">
+                              <string>Verificar el observador de ROS 2 y el túnel SSH.</string>
+                            </property>
+                            <property name="wordWrap">
+                              <bool>true</bool>
+                            </property>
+                            <property name="alignment">
+                              <set>Qt::AlignLeft|Qt::AlignTop</set>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </widget>
+      </item>
+      <item>
+        <widget class="QFrame" name="franja">
+          <property name="rol" stdset="0">
+            <string>banda</string>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>44</height>
+            </size>
+          </property>
+          <layout class="QHBoxLayout" name="layoutfranja" stretch="0,0,1,0">
+            <property name="topMargin">
+              <number>4</number>
+            </property>
+            <property name="bottomMargin">
+              <number>4</number>
+            </property>
+            <property name="leftMargin">
+              <number>4</number>
+            </property>
+            <property name="rightMargin">
+              <number>4</number>
+            </property>
+            <property name="spacing">
+              <number>18</number>
+            </property>
+            <item>
+              <widget class="QLabel" name="simbolo">
+                <property name="rol" stdset="0">
+                  <string>tag</string>
+                </property>
+                <property name="text">
+                  <string>—</string>
+                </property>
+                <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="alerta">
+                <property name="rol" stdset="0">
+                  <string>tag</string>
+                </property>
+                <property name="text">
+                  <string>Esperando conexión</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="detalle">
+                <property name="rol" stdset="0">
+                  <string>nota</string>
+                </property>
+                <property name="text">
+                  <string>Sin lecturas del observador</string>
+                </property>
+                <property name="wordWrap">
+                  <bool>true</bool>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QPushButton" name="verDiagnostico">
+                <property name="text">
+                  <string>Ver diagnóstico</string>
+                </property>
+                <property name="minimumSize">
+                  <size>
+                    <width>0</width>
+                    <height>34</height>
+                  </size>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <layout class="QHBoxLayout" name="layoutNavegacion" stretch="1,1,1,1">
+          <property name="topMargin">
+            <number>0</number>
+          </property>
+          <property name="bottomMargin">
+            <number>0</number>
+          </property>
+          <property name="leftMargin">
+            <number>0</number>
+          </property>
+          <property name="rightMargin">
+            <number>0</number>
+          </property>
+          <property name="spacing">
+            <number>5</number>
+          </property>
+          <item>
+            <widget class="QPushButton" name="nav0">
+              <property name="text">
+                <string>F1    Sinóptico</string>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>34</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>true</bool>
+              </property>
+              <property name="checked">
+                <bool>true</bool>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="nav1">
+              <property name="text">
+                <string>F2    Depósitos</string>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>34</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>true</bool>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="nav2">
+              <property name="text">
+                <string>F3    Visión</string>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>34</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>true</bool>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="nav3">
+              <property name="text">
+                <string>F4    Diagnóstico</string>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>34</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>true</bool>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+    </layout>
+  </widget>
+  <resources />
+  <connections />
+</ui>

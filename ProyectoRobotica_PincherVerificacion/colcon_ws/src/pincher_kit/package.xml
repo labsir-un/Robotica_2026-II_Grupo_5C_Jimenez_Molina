@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pincher_kit</name>
+  <version>0.1.0</version>
+  <description>PhantomX Pincher X100 sobre el entorno del KIT (canecas, zona de recolección, cámara) en RViz, integrado con pincher_lab5 para el proyecto final.</description>
+  <maintainer email="pendiente@ejemplo.invalid">Grupo 5C</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>pincher_control</exec_depend>
+  <exec_depend>pincher_lab5</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+  <!-- Solo para env:=mallas o arm:=kit (paquete del repositorio KIT_Phantom_X_Pincher_ROS2):
+  <exec_depend>phantomx_pincher_description</exec_depend> -->
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

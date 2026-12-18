@@ -1,0 +1,40 @@
+# =====================================================================
+# Rutina con visión: detectar -> agarrar -> caneca azul
+# Distancias en mm y ángulos en grados, en el marco DH del robot
+# (el de pincher_lab5: x hacia el frente, y a la izquierda, z hacia arriba).
+# =====================================================================
+
+camara:
+  calibracion: ~/pincher_vision/calibracion_camara.yaml   # la escribe calibrar_camara
+  tiempo_lectura_s: 1.5     # cuánto se escucha /estado_piezas en cada ciclo
+  min_lecturas: 2           # lecturas mínimas con la pieza visible
+  umbral_disco_v: 150       # brillo mínimo del disco blanco (calibración)
+  umbral_marcador_v: 80     # brillo máximo del marcador negro (calibración)
+
+agarre:
+  z_mm:                     # AJUSTAR: altura del centro de la pinza al cerrar
+    union: {cuerpo: 35.0, tubo: 32.0}
+    tee:   {cuerpo: 35.0, tubo: 32.0}
+    codo:  {cuerpo: 35.0, tubo: 32.0}
+  preferencia:                  # qué intentar primero, por pieza:
+    union: [cuerpo, blanco]     #   cuerpo = centro blanco de la pieza
+    tee:   [blanco, cuerpo]     #   blanco = boca blanca junto a un tubo que apunta a la base
+    codo:  [blanco, cuerpo]     #   tubo   = tubo negro (agréguelo a la lista si lo quiere)
+  distancia_blanco_mm: 22.0     # AJUSTAR: qué tan lejos del centro está la boca blanca a agarrar
+  margen_cuerpo_deg: 35.0       # el cuerpo sirve si ningún tubo sale hacia los dedos
+  tolerancia_tubo_deg: 30.0     # una boca/tubo sirve si apunta hacia la base (± este ángulo)
+  aproximacion_mm: 50.0         # cuánto sube encima del punto de agarre
+  tiempo_bajada_s: 1.5
+  phi_deg: [-90, -85, -80, -75, -70, -95, -100, -110]   # inclinaciones de pinza a probar
+
+pinza:                      # en este robot: -15 = máxima apertura (35 mm), -100 = cerrada (13 mm)
+  abierta_deg: -15.0
+  cerrada_deg: -56.0        # AJUSTAR: el valor donde los dedos aprietan el tubo SIN forzar el servo
+  tiempo_s: 1.0
+
+destino:
+  nombre: caneca azul
+  xyz_mm: [193.7, -92.5, 130.0]   # encima de la caneca azul (kit_layout.py)
+  phi_deg: [-60, -50, -70, -40, -75, -80, -90]
+  pose: null                      # o el nombre de una pose de act13 (save caneca_azul)
+  poses_archivo: ~/lab5_resultados/poses.yaml

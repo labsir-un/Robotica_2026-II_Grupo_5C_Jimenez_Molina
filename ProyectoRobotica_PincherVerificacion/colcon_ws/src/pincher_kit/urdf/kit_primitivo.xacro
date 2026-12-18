@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<!--
+  Entorno del KIT PhantomX Pincher con geometría simple (cajas y cilindros).
+  Posiciones y tamaños tomados de kit.xacro (repositorio KIT_Phantom_X_Pincher_ROS2,
+  labsir-un) y de las mallas STL del KIT (canecas 100 x 148 x 51 mm).
+  Usa los MISMOS nombres de links que kit.xacro, de modo que el brazo y los
+  marcos se montan igual con el entorno simple o con las mallas reales.
+  Útil cuando las mallas Git LFS no están descargadas.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="kit_primitivo">
+    <material name="kp_gray"><color rgba="0.55 0.55 0.55 1"/></material>
+    <material name="kp_dark"><color rgba="0.15 0.15 0.15 1"/></material>
+    <material name="kp_white"><color rgba="0.95 0.95 0.95 1"/></material>
+    <material name="kp_purple"><color rgba="0.50 0.00 0.50 1"/></material>
+    <material name="kp_orange"><color rgba="1.00 0.50 0.00 1"/></material>
+    <material name="kp_red"><color rgba="0.85 0.10 0.10 1"/></material>
+    <material name="kp_yellow"><color rgba="0.95 0.85 0.10 1"/></material>
+    <material name="kp_blue"><color rgba="0.10 0.25 0.85 1"/></material>
+    <material name="kp_green"><color rgba="0.10 0.70 0.20 1"/></material>
+    <material name="kp_crate"><color rgba="0.20 0.35 0.80 0.25"/></material>
+
+    <xacro:macro name="kp_box" params="xyz rpy:='0 0 0' size material">
+      <visual>
+        <origin xyz="${xyz}" rpy="${rpy}"/>
+        <geometry><box size="${size}"/></geometry>
+        <material name="${material}"/>
+      </visual>
+    </xacro:macro>
+
+    <link name="world_link"/>
+    <joint name="world_to_base_joint" type="fixed">
+      <parent link="world_link"/>
+      <child link="baseFija_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Placa base 554 x 360 x 9 mm, manijas y patas -->
+    <link name="baseFija_link">
+      <xacro:kp_box xyz="0.155 0 0.0045" size="0.554 0.360 0.009" material="kp_gray"/>
+      <xacro:kp_box xyz="-0.112 0 0.03425" size="0.020 0.136 0.0505" material="kp_dark"/>
+      <xacro:kp_box xyz="0.422 0 0.03425" size="0.020 0.136 0.0505" material="kp_dark"/>
+    </link>
+
+    <!-- Soporte de cámara C270 -->
+    <link name="soporteCamara_link">
+      <xacro:kp_box xyz="0 0 0.348" size="0.040 0.062 0.706" material="kp_purple"/>
+      <xacro:kp_box xyz="-0.068 0 0.686" size="0.176 0.062 0.040" material="kp_purple"/>
+      <xacro:kp_box xyz="-0.146 -0.0165 0.668" size="0.040 0.072 0.076" material="kp_purple"/>
+    </link>
+    <joint name="base_soporteCamara_joint" type="fixed">
+      <parent link="baseFija_link"/>
+      <child link="soporteCamara_link"/>
+      <origin xyz="0.26025 0.0 0.014" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Caja negra sobre la que se asienta el brazo -->
+    <link name="caseBaseRobot_link">
+      <xacro:kp_box xyz="0 0 -0.011" size="0.074 0.066 0.064" material="kp_dark"/>
+    </link>
+    <joint name="base_caseRobot_joint" type="fixed">
+      <parent link="baseFija_link"/>
+      <child link="caseBaseRobot_link"/>
+      <origin xyz="0.0 0.0 0.052" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Zona circular de recolección (diámetro 146 mm) -->
+    <link name="zonaRecoleccion_link">
+      <visual>
+        <origin xyz="0 0 -0.003" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.073" length="0.006"/></geometry>
+        <material name="kp_white"/>
+      </visual>
+    </link>
+    <joint name="base_zonaRecoleccion_joint" type="fixed">
+      <parent link="baseFija_link"/>
+      <child link="zonaRecoleccion_link"/>
+      <origin xyz="0.096 0 0.015" rpy="0 0 0"/>
+    </joint>
+
+    <link name="airpump_link">
+      <xacro:kp_box xyz="-0.0647 0 0.014" size="0.067 0.062 0.0405" material="kp_dark"/>
+    </link>
+    <joint name="base_airpump_joint" type="fixed">
+      <parent link="baseFija_link"/>
+      <child link="airpump_link"/>
+      <origin xyz="0 0 0.009" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Canecas: huella 100 x 148 mm, 51 mm de alto -->
+    <xacro:macro name="kp_caneca" params="name xyz yaw material">
+      <link name="${name}_link">
+        <xacro:kp_box xyz="0 0 0.0255" rpy="0 0 ${yaw}" size="0.100 0.148 0.051" material="${material}"/>
+      </link>
+      <joint name="base_${name}_joint" type="fixed">
+        <parent link="baseFija_link"/>
+        <child link="${name}_link"/>
+        <origin xyz="${xyz}" rpy="0 0 0"/>
+      </joint>
+    </xacro:macro>
+    <xacro:kp_caneca name="canecaLateralIzquierda" xyz="-0.0135 0.12775 0.016"
+                     yaw="${-pi/2}" material="kp_red"/>
+    <xacro:kp_caneca name="canecaLateralDerecha" xyz="-0.0135 -0.12775 0.016"
+                     yaw="${pi/2}" material="kp_yellow"/>
+    <xacro:kp_caneca name="canecaFrontalDerecha" xyz="0.19397558339 -0.09252160722 0.016"
+                     yaw="${pi*((180-25.5)/180)}" material="kp_blue"/>
+    <xacro:kp_caneca name="canecaFrontalIzquierda" xyz="0.19397558339 0.09252160722 0.016"
+                     yaw="${pi*(25.5/180) + pi}" material="kp_green"/>
+
+    <link name="raspberry_link">
+      <xacro:kp_box xyz="0 0 0" size="0.134 0.075 0.068" material="kp_orange"/>
+    </link>
+    <joint name="base_raspberry_joint" type="fixed">
+      <parent link="baseFija_link"/>
+      <child link="raspberry_link"/>
+      <origin xyz="0.330 0.1425 0.0435" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Canastilla plástica (semitransparente) -->
+    <link name="canastilla_link">
+      <xacro:kp_box xyz="0 0.1915 0.095" size="0.600 0.017 0.190" material="kp_crate"/>
+      <xacro:kp_box xyz="0 -0.1915 0.095" size="0.600 0.017 0.190" material="kp_crate"/>
+      <xacro:kp_box xyz="0.2915 0 0.095" size="0.017 0.366 0.190" material="kp_crate"/>
+      <xacro:kp_box xyz="-0.2915 0 0.095" size="0.017 0.366 0.190" material="kp_crate"/>
+    </link>
+    <joint name="base_canastilla_joint" type="fixed">
+      <parent link="baseFija_link"/>
+      <child link="canastilla_link"/>
+      <origin xyz="0.154 0 -0.0255" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Bloque de electrónica (multitoma + Arbotix) -->
+    <link name="electronics_link">
+      <xacro:kp_box xyz="0.345875 -0.0375 0.0845" size="0.13213 0.285 0.151" material="kp_dark"/>
+    </link>
+    <joint name="base_electronics_joint" type="fixed">
+      <parent link="baseFija_link"/>
+      <child link="electronics_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+</robot>

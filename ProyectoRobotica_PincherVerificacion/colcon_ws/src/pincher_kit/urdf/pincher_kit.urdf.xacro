@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<!--
+  PhantomX Pincher montado en el KIT (canecas, zona de recolección, cámara,
+  electrónica, canastilla) para RViz.
+
+  Argumentos:
+    env:=primitivo  entorno con cajas/cilindros (no necesita nada extra)
+    env:=mallas     entorno con las mallas reales del KIT (kit.xacro); requiere
+                    el paquete phantomx_pincher_description compilado y
+                    las mallas descargadas con `git lfs pull`
+    arm:=dh         brazo DH de pincher_lab5 (longitudes de lab5.yaml)
+    arm:=kit        brazo del KIT con mallas Bioloid/AX-12 (requiere lo mismo que env:=mallas)
+
+  En ambos casos el eje del hombro queda donde lo pone el KIT
+  (x = 0.3125 mm, z = 127 mm sobre la placa) y existen los marcos
+  dh_base_link (marco {0} de la cinemática DH) y tcp.
+-->
+<robot name="pincher_kit" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="env" default="primitivo"/>
+  <xacro:arg name="arm" default="dh"/>
+  <xacro:arg name="L0" default="0.130"/>
+  <xacro:arg name="L1" default="0.105"/>
+  <xacro:arg name="L2" default="0.105"/>
+  <xacro:arg name="L3" default="0.090"/>
+  <!-- Argumentos que espera phantomx_pincher_arm.xacro -->
+  <xacro:arg name="ros2_control_plugin" default="fake"/>
+  <xacro:arg name="ros2_control_command_interface" default="position"/>
+
+  <xacro:property name="env" value="$(arg env)"/>
+  <xacro:property name="arm" value="$(arg arm)"/>
+  <xacro:property name="L0" value="$(arg L0)"/>
+  <xacro:property name="L3" value="$(arg L3)"/>
+  <!-- Posición del eje del hombro en el KIT (baseFija_link) -->
+  <xacro:property name="shoulder_x" value="0.0003125"/>
+  <xacro:property name="shoulder_z" value="0.127"/>
+
+  <!-- ===================== Entorno ===================== -->
+  <xacro:if value="${env == 'mallas'}">
+    <xacro:include filename="$(find phantomx_pincher_description)/urdf/kit.xacro"/>
+  </xacro:if>
+  <xacro:if value="${env == 'primitivo'}">
+    <xacro:include filename="$(find pincher_kit)/urdf/kit_primitivo.xacro"/>
+    <xacro:kit_primitivo/>
+  </xacro:if>
+
+  <!-- ===================== Brazo DH ===================== -->
+  <xacro:if value="${arm == 'dh'}">
+    <xacro:include filename="$(find pincher_kit)/urdf/dh_arm.xacro"/>
+    <xacro:dh_pincher_arm parent="baseFija_link" L0="$(arg L0)" L1="$(arg L1)"
+                          L2="$(arg L2)" L3="$(arg L3)">
+      <origin xyz="${shoulder_x} 0 ${shoulder_z - L0}" rpy="0 0 0"/>
+    </xacro:dh_pincher_arm>
+  </xacro:if>
+
+  <!-- ===================== Brazo del KIT ===================== -->
+  <xacro:if value="${arm == 'kit'}">
+    <xacro:include filename="$(find phantomx_pincher_description)/urdf/phantomx_pincher_utils.xacro"/>
+    <xacro:include filename="$(find phantomx_pincher_description)/urdf/phantomx_pincher_arm.xacro"/>
+    <joint name="phantomx_pincher_kit_to_arm_base_joint" type="fixed">
+      <parent link="caseBaseRobot_link"/>
+      <child link="phantomx_pincher_arm_base_link"/>
+      <origin xyz="${0.00025 + (0.000125/2)} 0 ${0.016 + 0.005}" rpy="0 0 0"/>
+    </joint>
+    <xacro:phantomx_pincher prefix="phantomx_pincher_" base_link="arm_base_link"
+                            collision="false" ros2_control="false"
+                            mimic_finger_joints="false"/>
+
+    <!-- Marcos de la cinemática DH sobre el modelo del KIT -->
+    <joint name="dh_base_joint" type="fixed">
+      <parent link="baseFija_link"/>
+      <child link="dh_base_link"/>
+      <origin xyz="${shoulder_x} 0 ${shoulder_z - L0}" rpy="0 0 0"/>
+    </joint>
+    <link name="dh_base_link"/>
+    <joint name="tcp_fixed" type="fixed">
+      <parent link="phantomx_pincher_arm_wrist_flex_link"/>
+      <child link="tcp"/>
+      <origin xyz="0 0 ${L3}" rpy="0 0 ${-pi/2}"/>
+    </joint>
+    <link name="tcp"/>
+  </xacro:if>
+</robot>

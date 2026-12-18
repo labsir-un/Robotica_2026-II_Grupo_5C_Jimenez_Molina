@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="540" viewBox="0 0 690 540">
+<g fill="none" stroke="#151515" stroke-width="4" stroke-linejoin="miter">
+<path d="M109 57H142V211H169M245 281V348H318M380 374V480H505"/>
+</g>
+<g fill="#151515">
+<path d="M164 203L179 211 164 219Z M237 314L245 329 253 314Z M311 340L326 348 311 356Z M490 472L505 480 490 488Z"/>
+</g>
+<g stroke="#171717" stroke-width="1.6" fill="#bfbfbf">
+<path d="M9 39H98L116 57 98 75H9Z"/>
+<path d="M506 461H634L653 480 634 499H506Z"/>
+</g>
+<g fill="#eeeeee" stroke="#1d1d1d" stroke-width="1.6">
+<path d="M323 333H437V369H323Z M332 369H428V376H332Z"/>
+<path d="M330 333V322H340V341H420V322H430V352H330Z" fill="#a9a9a9"/>
+<path d="M340 333V310H420V333" fill="none" stroke="#4b4b4b" stroke-dasharray="5 4"/>
+<path d="M322 361H438" stroke-width="1"/>
+</g>
+<g stroke="#444" stroke-width="1.5" fill="none">
+<path d="M224 109L167 190 M266 109L323 190" stroke-dasharray="6 5"/>
+<path d="M245 109V144" stroke-dasharray="5 4"/>
+<path d="M311 211H330V154H347 M149 243H186 M205 391H290L322 366 M156 418H337L367 376"/>
+</g>
+</svg>

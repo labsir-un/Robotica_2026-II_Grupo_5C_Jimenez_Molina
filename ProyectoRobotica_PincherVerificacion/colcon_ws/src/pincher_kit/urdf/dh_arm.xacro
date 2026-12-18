@@ -1,0 +1,174 @@
+<?xml version="1.0"?>
+<!--
+  Brazo PhantomX Pincher construido desde la tabla DH del paquete pincher_lab5
+  (q = 0 -> brazo recto vertical). Es el mismo modelo de pincher_lab5, pero
+  como macro para montarlo sobre el KIT. Raíz: dh_base_link (marco {0} DH).
+
+    i | theta      | d  | a  | alpha
+    1 | q1         | L0 | 0  | -pi/2
+    2 | q2 - pi/2  | 0  | L1 | 0
+    3 | q3         | 0  | L2 | 0
+    4 | q4         | 0  | L3 | 0
+    TCP = frame4 * Ry(pi/2)
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="dh_pincher_arm" params="parent L0 L1 L2 L3 *origin">
+    <xacro:property name="lim" value="${150*pi/180}"/>
+    <xacro:property name="finger_len" value="0.040"/>
+
+    <material name="dh_link_black"><color rgba="0.12 0.12 0.12 1.0"/></material>
+    <material name="dh_servo_red"><color rgba="0.70 0.10 0.10 1.0"/></material>
+    <material name="dh_finger_gray"><color rgba="0.55 0.55 0.55 1.0"/></material>
+
+    <xacro:macro name="dh_servo_visual">
+      <visual>
+        <geometry><cylinder radius="0.017" length="0.040"/></geometry>
+        <material name="dh_servo_red"/>
+      </visual>
+    </xacro:macro>
+
+    <joint name="dh_base_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="dh_base_link"/>
+      <xacro:insert_block name="origin"/>
+    </joint>
+    <link name="dh_base_link"/>
+
+    <joint name="waist" type="revolute">
+      <parent link="dh_base_link"/>
+      <child link="waist_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${-lim}" upper="${lim}" effort="1.5" velocity="2.0"/>
+    </joint>
+    <link name="waist_link">
+      <visual>
+        <origin xyz="0 0 ${L0 - 0.035}" rpy="0 0 0"/>
+        <geometry><box size="0.040 0.032 0.050"/></geometry>
+        <material name="dh_link_black"/>
+      </visual>
+    </link>
+
+    <joint name="dh1_fixed" type="fixed">
+      <parent link="waist_link"/>
+      <child link="frame1"/>
+      <origin xyz="0 0 ${L0}" rpy="${-pi/2} 0 0"/>
+    </joint>
+    <link name="frame1"><xacro:dh_servo_visual/></link>
+
+    <joint name="shoulder" type="revolute">
+      <parent link="frame1"/>
+      <child link="shoulder_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${-lim}" upper="${lim}" effort="1.5" velocity="2.0"/>
+    </joint>
+    <link name="shoulder_link">
+      <visual>
+        <origin xyz="0 ${-L1/2} 0" rpy="0 0 0"/>
+        <geometry><box size="0.030 ${L1 - 0.03} 0.036"/></geometry>
+        <material name="dh_link_black"/>
+      </visual>
+    </link>
+
+    <joint name="dh2_fixed" type="fixed">
+      <parent link="shoulder_link"/>
+      <child link="frame2"/>
+      <origin xyz="0 ${-L1} 0" rpy="0 0 ${-pi/2}"/>
+    </joint>
+    <link name="frame2"><xacro:dh_servo_visual/></link>
+
+    <joint name="elbow" type="revolute">
+      <parent link="frame2"/>
+      <child link="elbow_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${-lim}" upper="${lim}" effort="1.5" velocity="2.0"/>
+    </joint>
+    <link name="elbow_link">
+      <visual>
+        <origin xyz="${L2/2} 0 0" rpy="0 0 0"/>
+        <geometry><box size="${L2 - 0.03} 0.030 0.036"/></geometry>
+        <material name="dh_link_black"/>
+      </visual>
+    </link>
+
+    <joint name="dh3_fixed" type="fixed">
+      <parent link="elbow_link"/>
+      <child link="frame3"/>
+      <origin xyz="${L2} 0 0" rpy="0 0 0"/>
+    </joint>
+    <link name="frame3"><xacro:dh_servo_visual/></link>
+
+    <joint name="wrist" type="revolute">
+      <parent link="frame3"/>
+      <child link="wrist_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${-lim}" upper="${lim}" effort="1.5" velocity="2.0"/>
+    </joint>
+    <link name="wrist_link">
+      <visual>
+        <origin xyz="${(L3 - finger_len)/2 + 0.01} 0 0" rpy="0 0 0"/>
+        <geometry><box size="${L3 - finger_len - 0.01} 0.040 0.045"/></geometry>
+        <material name="dh_link_black"/>
+      </visual>
+    </link>
+
+    <joint name="dh4_fixed" type="fixed">
+      <parent link="wrist_link"/>
+      <child link="frame4"/>
+      <origin xyz="${L3} 0 0" rpy="0 0 0"/>
+    </joint>
+    <link name="frame4"/>
+
+    <joint name="tcp_fixed" type="fixed">
+      <parent link="frame4"/>
+      <child link="tcp"/>
+      <origin xyz="0 0 0" rpy="0 ${pi/2} 0"/>
+    </joint>
+    <link name="tcp"/>
+
+    <!-- Pinza (visual). Positivo = cerrar. Semiapertura = 0.009 - 0.012 q [m]. -->
+    <joint name="gripper" type="revolute">
+      <parent link="wrist_link"/>
+      <child link="gripper_link"/>
+      <origin xyz="${L3 - finger_len} 0 0" rpy="0 0 0"/>
+      <axis xyz="1 0 0"/>
+      <limit lower="${-pi/2}" upper="${pi/2}" effort="1.0" velocity="2.0"/>
+    </joint>
+    <link name="gripper_link"/>
+
+    <joint name="finger_left" type="prismatic">
+      <parent link="wrist_link"/>
+      <child link="finger_left_link"/>
+      <origin xyz="${L3 - finger_len/2} 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-0.01" upper="0.03" effort="1.0" velocity="0.1"/>
+      <mimic joint="gripper" multiplier="-0.012" offset="0.009"/>
+    </joint>
+    <link name="finger_left_link">
+      <visual>
+        <origin xyz="0 0 0.0025" rpy="0 0 0"/>
+        <geometry><box size="${finger_len} 0.022 0.005"/></geometry>
+        <material name="dh_finger_gray"/>
+      </visual>
+    </link>
+
+    <joint name="finger_right" type="prismatic">
+      <parent link="wrist_link"/>
+      <child link="finger_right_link"/>
+      <origin xyz="${L3 - finger_len/2} 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 -1"/>
+      <limit lower="-0.01" upper="0.03" effort="1.0" velocity="0.1"/>
+      <mimic joint="gripper" multiplier="-0.012" offset="0.009"/>
+    </joint>
+    <link name="finger_right_link">
+      <visual>
+        <origin xyz="0 0 -0.0025" rpy="0 0 0"/>
+        <geometry><box size="${finger_len} 0.022 0.005"/></geometry>
+        <material name="dh_finger_gray"/>
+      </visual>
+    </link>
+  </xacro:macro>
+</robot>
