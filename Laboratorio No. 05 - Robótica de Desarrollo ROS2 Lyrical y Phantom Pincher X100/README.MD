@@ -264,6 +264,6 @@ poses:
 
 ![Lectura de coreografia](../assets/lab05/act15_coreografia_ejecutada.png)
 
-## [Videos](https://drive.google.com/drive/folders/1BIRKO9a4SxQkePaOnOH9a3vrY0Z35Gwv?usp=drive_link)
+## [Video](https://youtu.be/ZeIoLvwgOqc)
 
-[Enlace a carpeta de videos sin editar](https://drive.google.com/drive/folders/1BIRKO9a4SxQkePaOnOH9a3vrY0Z35Gwv?usp=drive_link)
+[Enlace video](https://youtu.be/ZeIoLvwgOqc)
