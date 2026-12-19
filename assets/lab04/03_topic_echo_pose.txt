@@ -1,0 +1,7 @@
+$ ros2 topic echo /turtle1/pose --once
+x: 5.544445037841797
+y: 5.544445037841797
+theta: 0.0
+linear_velocity: 0.0
+angular_velocity: 0.0
+---

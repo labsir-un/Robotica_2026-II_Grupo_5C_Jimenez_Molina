@@ -29,5 +29,4 @@ setup(
             'turtle_follower = my_turtle_controller.turtle_follower:main',
         ],
     },
-    
 )
